@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xocolatl: De Mesoamérica al Mundo | Triunfos del Cacao Mexicano</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for elegant typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cacao: {
+                            900: '#2c1e16', // Dark bitter chocolate
+                            800: '#3e2723', // Deep brown
+                            700: '#4e342e', // Milk chocolate dark
+                            600: '#5d4037', // Milk chocolate medium
+                            100: '#f5ebe1', // Vanilla / Cocoa butter
+                            50: '#faf7f2',  // Off-white cream
+                        },
+                        gold: {
+                            500: '#d4af37', // Metallic gold for awards
+                            600: '#c5a028',
+                        }
+                    },
+                    fontFamily: {
+                        'serif-display': ['Cinzel', 'serif'],
+                        'serif-body': ['Lora', 'serif'],
+                        'sans-ui': ['Montserrat', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(44, 30, 22, 0.8), rgba(44, 30, 22, 0.95)), url('https://images.unsplash.com/photo-1548816654-206013a7726c?q=80&w=2000&auto=format&fit=crop')",
+                        'texture-pattern': "url('data:image/svg+xml,%3Csvg width=\\'20\\' height=\\'20\\' viewBox=\\'0 0 20 20\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cg fill=\\'%233e2723\\' fill-opacity=\\'0.05\\' fill-rule=\\'evenodd\\'%3E%3Ccircle cx=\\'3\\' cy=\\'3\\' r=\\'3\\'/%3E%3Ccircle cx=\\'13\\' cy=\\'13\\' r=\\'3\\'/%3E%3C/g%3E%3C/svg%3E')",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for an elegant feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #2c1e16; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #5d4037; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37; 
+        }
+
+        /* Timeline specific styles */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background-color: #d4af37;
+            transform: translateX(-50%);
+            opacity: 0.3;
+        }
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 2rem;
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-cacao-900 text-cacao-50 font-serif-body antialiased selection:bg-gold-500 selection:text-cacao-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 backdrop-blur-md bg-cacao-900/80 border-b border-cacao-800">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <span class="font-serif-display text-xl tracking-widest text-gold-500">XOCOLATL</span>
+            <div class="hidden md:flex space-x-8 font-sans-ui text-sm uppercase tracking-wider">
+                <a href="#historia" class="hover:text-gold-500 transition-colors">Historia</a>
+                <a href="#premios" class="hover:text-gold-500 transition-colors">Premios Globales</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed bg-no-repeat">
+        <div class="absolute inset-0 bg-texture-pattern"></div>
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in-up">
+            <span class="font-sans-ui text-gold-500 uppercase tracking-[0.3em] text-sm md:text-base block mb-4">El Alimento de los Dioses</span>
+            <h1 class="font-serif-display text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight drop-shadow-lg">
+                Del Origen <br> <span class="italic text-cacao-100 font-serif-body">a la Excelencia</span>
+            </h1>
+            <p class="font-serif-body text-lg md:text-2xl text-cacao-100 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Un viaje a través del tiempo, desde las selvas mesoamericanas hasta los podios más prestigiosos del mundo del cacao.
+            </p>
+            <a href="#historia" class="inline-block px-8 py-4 border border-gold-500 text-gold-500 font-sans-ui uppercase tracking-widest text-sm hover:bg-gold-500 hover:text-cacao-900 transition-all duration-300 rounded-sm">
+                Comenzar el Viaje
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Timeline Section -->
+        <section id="historia" class="py-24 relative overflow-hidden bg-cacao-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                
+                <div class="text-center mb-20 fade-in-up">
+                    <h2 class="font-serif-display text-3xl md:text-5xl text-gold-500 mb-4">Línea del Tiempo del Cacao</h2>
+                    <p class="font-sans-ui text-cacao-100 max-w-2xl mx-auto tracking-wide">La evolución de un grano sagrado que conquistó paladares a nivel global.</p>
+                </div>
+
+                <div class="relative timeline-line">
+                    
+                    <!-- Event 1: Olmecas -->
+                    <div class="relative z-10 mb-16 md:mb-24 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="md:w-5/12 order-2 md:order-1 text-left md:text-right pr-0 md:pr-12 pl-16 md:pl-0 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">1500 a.C. – 400 a.C.</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">Los Olmecas: El Primer Contacto</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                Considerados la cultura madre de Mesoamérica, los Olmecas fueron los primeros en domesticar y procesar la planta del cacao a lo largo del Golfo de México. Evidencias químicas en vasijas de San Lorenzo, Veracruz, revelan que preparaban una bebida amarga y estimulante. Ellos acuñaron el término originario <i>kakawa</i>, sentando las bases del consumo milenario.
+                            </p>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-1 md:order-2 pl-16 md:pl-12 hidden md:flex items-center">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">1500 a.C.</span>
+                        </div>
+                    </div>
+
+                    <!-- Event 2: Mayas y Aztecas -->
+                    <div class="relative z-10 mb-16 md:mb-24 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="md:w-5/12 order-1 md:order-1 text-right hidden md:flex justify-end items-center pr-12">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">ORIGEN</span>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-2 md:order-2 text-left pl-16 md:pl-12 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">Época Prehispánica Clásica</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">Bebida Ritual y Moneda Divina</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                En Mesoamérica, el cacao no era un dulce, sino una divisa (el <i>cacahuatl</i>) y una bebida sagrada. El <i>xocolatl</i> se consumía frío o templado, vigorosamente espumado y condimentado con vainilla, achiote y chile. Estaba estrictamente reservado para la nobleza, guerreros de élite y ceremonias religiosas mayas y mexicas.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Event 3: 1519–1528 -->
+                    <div class="relative z-10 mb-16 md:mb-24 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="md:w-5/12 order-2 md:order-1 text-left md:text-right pr-0 md:pr-12 pl-16 md:pl-0 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">1519 – 1528</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">El Cacao Llega a España</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                Tras el contacto de Hernán Cortés con el Imperio Azteca, los granos de cacao cruzan el Atlántico. Monasterios españoles, particularmente en Zaragoza, transforman la receta adaptándola al paladar europeo: se sirve caliente y se endulza con azúcar de caña y canela, mitigando su amargor original.
+                            </p>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-1 md:order-2 pl-16 md:pl-12 hidden md:flex items-center">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">1519</span>
+                        </div>
+                    </div>
+
+                    <!-- Event 4: Siglo XVII -->
+                    <div class="relative z-10 mb-16 md:mb-24 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="md:w-5/12 order-1 md:order-1 text-right hidden md:flex justify-end items-center pr-12">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">XVII</span>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-2 md:order-2 text-left pl-16 md:pl-12 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">Siglo XVII</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">Lujo Aristocrático en las Cortes</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                El chocolate líquido se consolida como el máximo símbolo de estatus en las cortes europeas. Su consumo inspira la creación de vajillas especializadas como la <i>mancerina</i>. Matrimonios reales actúan como catalizadores para introducir el chocolate en la alta sociedad internacional.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Event 5: 1659 -->
+                    <div class="relative z-10 mb-16 md:mb-24 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="md:w-5/12 order-2 md:order-1 text-left md:text-right pr-0 md:pr-12 pl-16 md:pl-0 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">1659</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">Primer Chocolatero de Francia</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                El Rey Sol, Luis XIV, otorga la primera patente oficial para la fabricación y venta exclusiva de chocolate en París a <strong>David Chaillou</strong>. Esto marca la transición del chocolate de ser un "secreto de estado" español a una codiciada industria de lujo bajo el monopolio de la corona francesa.
+                            </p>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-1 md:order-2 pl-16 md:pl-12 hidden md:flex items-center">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">1659</span>
+                        </div>
+                    </div>
+
+                    <!-- Event 6: Siglo XVIII -->
+                    <div class="relative z-10 mb-16 md:mb-24 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="md:w-5/12 order-1 md:order-1 text-right hidden md:flex justify-end items-center pr-12">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">XVIII</span>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-2 md:order-2 text-left pl-16 md:pl-12 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">Siglo XVIII</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">Primeras Fábricas en Europa</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                Con la Revolución Industrial, la producción de chocolate comienza a mecanizarse. Se abandonan paulatinamente los metates manuales a favor de molinos impulsados por fuerza hidráulica. Empresas pioneras en Inglaterra, como la de Joseph Fry, comienzan a producir a una escala nunca antes vista.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Event 7: 1828 -->
+                    <div class="relative z-10 mb-16 md:mb-24 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="md:w-5/12 order-2 md:order-1 text-left md:text-right pr-0 md:pr-12 pl-16 md:pl-0 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">1828</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">Prensa Hidráulica de Van Houten</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                El químico neerlandés <strong>Coenraad Johannes van Houten</strong> patenta una prensa hidráulica capaz de extraer la manteca de cacao del licor tostado, dejando un polvo desgrasado (cocoa). Además, introduce el "proceso holandés" (alcalinización), lo que permite, por primera vez, moldear el chocolate en tabletas sólidas estables.
+                            </p>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-1 md:order-2 pl-16 md:pl-12 hidden md:flex items-center">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">1828</span>
+                        </div>
+                    </div>
+
+                    <!-- Event 8: 1875 -->
+                    <div class="relative z-10 mb-16 md:mb-24 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="md:w-5/12 order-1 md:order-1 text-right hidden md:flex justify-end items-center pr-12">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">1875</span>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-2 md:order-2 text-left pl-16 md:pl-12 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">1875</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">Nace el Chocolate con Leche</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                En Suiza, el chocolatero <strong>Daniel Peter</strong> logra un hito histórico tras años de experimentación. Al asociarse con su vecino Henri Nestlé (inventor de la leche condensada evaporada), consiguen reducir la humedad de la mezcla lo suficiente para crear la primera tableta de chocolate con leche, cambiando el paladar mundial.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Event 9: Siglo XX -->
+                    <div class="relative z-10 mb-16 md:mb-24 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="md:w-5/12 order-2 md:order-1 text-left md:text-right pr-0 md:pr-12 pl-16 md:pl-0 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">Siglo XX</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">Producción Industrial en Masa</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                El siglo de la globalización. Gigantes industriales optimizan la cadena de suministro, convirtiendo un lujo reservado en una golosina económica de consumo diario. Se prioriza el volumen y la resistencia al derretimiento, lo que provoca la estandarización del sabor y el uso extendido de azúcares y grasas vegetales.
+                            </p>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-1 md:order-2 pl-16 md:pl-12 hidden md:flex items-center">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">XX</span>
+                        </div>
+                    </div>
+
+                    <!-- Event 10: Siglo XXI -->
+                    <div class="relative z-10 mb-10 flex flex-col md:flex-row items-center justify-between w-full fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="md:w-5/12 order-1 md:order-1 text-right hidden md:flex justify-end items-center pr-12">
+                            <span class="font-serif-display text-7xl md:text-8xl text-cacao-800/40 select-none">XXI</span>
+                        </div>
+                        <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-gold-500 shadow-[0_0_15px_rgba(212,175,55,0.6)] border-4 border-cacao-900 z-20"></div>
+                        <div class="md:w-5/12 order-2 md:order-2 text-left pl-16 md:pl-12 mt-6 md:mt-0">
+                            <h3 class="text-gold-500 font-sans-ui tracking-widest text-sm mb-2">Siglo XXI - Actualidad</h3>
+                            <h4 class="font-serif-display text-2xl md:text-3xl text-white mb-3">Auge del Chocolate Artesanal</h4>
+                            <p class="text-cacao-100 font-serif-body leading-relaxed text-sm md:text-base">
+                                Un contramovimiento mundial recupera la esencia. Nace el concepto <strong>"Bean to Bar"</strong> (del grano a la barra). Maestros chocolateros buscan trazar el origen exacto del cacao fino de aroma, pagando precios justos y aplicando técnicas artesanales para revelar las notas de cata (florales, frutales) intrínsecas a su <i>terroir</i>.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Intermezzo / Transition -->
+        <section class="py-20 bg-cacao-800 border-y border-gold-600/30">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="font-serif-display text-3xl md:text-4xl text-white mb-6">El Renacimiento del Cacao Mexicano</h2>
+                <p class="font-serif-body text-cacao-100 text-lg leading-relaxed">
+                    Hoy, México recupera su legado. Artesanos y chocolateros "Bean to Bar" (del grano a la barra) están volviendo a los orígenes. Seleccionan cacaos finos de Tabasco y Chiapas, preservando la biodiversidad y creando perfiles de sabor complejos que están deslumbrando a los jueces más exigentes del mundo.
+                </p>
+            </div>
+        </section>
+
+        <!-- Awards Showcase Section -->
+        <section id="premios" class="py-24 bg-cacao-900 relative">
+            <div class="absolute inset-0 bg-texture-pattern opacity-50"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <div class="text-center mb-16 fade-in-up">
+                    <span class="font-sans-ui text-gold-500 uppercase tracking-[0.2em] text-sm block mb-2">Excelencia Contemporánea</span>
+                    <h2 class="font-serif-display text-4xl md:text-5xl text-white mb-6">Palmarés Internacional</h2>
+                    <div class="w-24 h-1 bg-gold-500 mx-auto"></div>
+                    <p class="font-sans-ui text-cacao-100 max-w-3xl mx-auto mt-6 tracking-wide leading-relaxed">
+                        En los últimos años, el talento mexicano ha dominado los prestigiosos <span class="text-gold-500 font-semibold">International Chocolate Awards</span> y la <span class="text-gold-500 font-semibold">AVPA</span> en París. Conoce a los maestros chocolateros que están elevando el cacao nacional a la cúspide mundial.
+                    </p>
+                </div>
+
+                <!-- Grid of Winners -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                    
+                    <!-- Winner Card 1: Binz Chocolates -->
+                    <div class="bg-cacao-800/80 backdrop-blur-sm border border-cacao-700 p-8 rounded-sm hover:border-gold-500/50 transition-all duration-300 group">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-serif-display text-2xl text-white group-hover:text-gold-500 transition-colors">Binz Chocolates</h3>
+                                <p class="font-sans-ui text-sm text-cacao-100/70 tracking-wider">Chef Darwin Solís | Michoacán</p>
+                            </div>
+                            <!-- Gold Medal Icon -->
+                            <svg class="w-10 h-10 text-gold-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.64-2.25 1.64-1.74 0-2.26-.95-2.32-1.81H7.84c.09 1.73 1.06 2.86 2.86 3.22V20h2.36v-1.7c1.71-.34 2.84-1.47 2.84-2.98 0-1.85-1.28-2.65-3.59-3.18z"/>
+                            </svg>
+                        </div>
+                        <p class="text-cacao-100 font-serif-body text-sm mb-6 leading-relaxed">
+                            Pioneros en el concepto "Bean to Bar" en Michoacán. Ganadores absolutos en innovación utilizando ingredientes endémicos que resaltan las raíces prehispánicas.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-cacao-900/50 p-3 rounded border-l-2 border-gold-500">
+                                <p class="text-white font-serif-body font-semibold text-sm">ORO - International Chocolate Awards</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Barra 70% Cacao con Chile Pasilla Mixe</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Bombón de Pixtle</p>
+                            </div>
+                            <div class="bg-cacao-900/50 p-3 rounded border-l-2 border-gold-500">
+                                <p class="text-white font-serif-body font-semibold text-sm">ORO - World Final</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Barra 70% Siibalkuj (Categoría Micro-batch)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Winner Card 2: Feliu Chocolate -->
+                    <div class="bg-cacao-800/80 backdrop-blur-sm border border-cacao-700 p-8 rounded-sm hover:border-gold-500/50 transition-all duration-300 group">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-serif-display text-2xl text-white group-hover:text-gold-500 transition-colors">Feliu Chocolate</h3>
+                                <p class="font-sans-ui text-sm text-cacao-100/70 tracking-wider">Cacao Fino | Sur de México</p>
+                            </div>
+                            <svg class="w-10 h-10 text-gold-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.64-2.25 1.64-1.74 0-2.26-.95-2.32-1.81H7.84c.09 1.73 1.06 2.86 2.86 3.22V20h2.36v-1.7c1.71-.34 2.84-1.47 2.84-2.98 0-1.85-1.28-2.65-3.59-3.18z"/>
+                            </svg>
+                        </div>
+                        <p class="text-cacao-100 font-serif-body text-sm mb-6 leading-relaxed">
+                            La marca más premiada en concursos nacionales recientes, destacando por su meticulosa selección de cacaos de finca y su expresión pura de terroir en barras de origen.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-cacao-900/50 p-3 rounded border-l-2 border-gold-500">
+                                <p class="text-white font-serif-body font-semibold text-sm">Múltiples OROS - ICA Americas & Nacional</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Soconusco 100% Cacao (Categoría alto porcentaje)</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Finca La Rioja 73% (Microlote oscuro)</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Leche y Café 58% | Pitaya de Mayo 58%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Winner Card 3: Óscar Rodolfo Chocolatier -->
+                    <div class="bg-cacao-800/80 backdrop-blur-sm border border-cacao-700 p-8 rounded-sm hover:border-gold-500/50 transition-all duration-300 group">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-serif-display text-2xl text-white group-hover:text-gold-500 transition-colors">Óscar Rodolfo Chocolatier</h3>
+                                <p class="font-sans-ui text-sm text-cacao-100/70 tracking-wider">Alta Bombonería Mexicana</p>
+                            </div>
+                            <svg class="w-10 h-10 text-gold-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.64-2.25 1.64-1.74 0-2.26-.95-2.32-1.81H7.84c.09 1.73 1.06 2.86 2.86 3.22V20h2.36v-1.7c1.71-.34 2.84-1.47 2.84-2.98 0-1.85-1.28-2.65-3.59-3.18z"/>
+                            </svg>
+                        </div>
+                        <p class="text-cacao-100 font-serif-body text-sm mb-6 leading-relaxed">
+                            Maestría en la creación de ganaches y trufas que encapsulan los sabores líquidos y herbales de México, combinando técnica europea con alma mesoamericana.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-cacao-900/50 p-3 rounded border-l-2 border-gold-500">
+                                <p class="text-white font-serif-body font-semibold text-sm">ORO - World Final (Ganaches Oscuros)</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Bombón Pox y Café – Hacienda Napaná (Premio Especial Local Ingredients)</p>
+                            </div>
+                            <div class="bg-cacao-900/50 p-3 rounded border-l-2 border-[#C0C0C0]">
+                                <p class="text-white font-serif-body font-semibold text-sm">PLATA - ICA Americas</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Bombón de Té Negro Huimango 69%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Winner Card 4: Levêlez Chocolate -->
+                    <div class="bg-cacao-800/80 backdrop-blur-sm border border-cacao-700 p-8 rounded-sm hover:border-gold-500/50 transition-all duration-300 group">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-serif-display text-2xl text-white group-hover:text-gold-500 transition-colors">Levêlez Chocolate</h3>
+                                <p class="font-sans-ui text-sm text-cacao-100/70 tracking-wider">Silvia Guédez | Tabasco & Chiapas</p>
+                            </div>
+                            <svg class="w-10 h-10 text-gold-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.64-2.25 1.64-1.74 0-2.26-.95-2.32-1.81H7.84c.09 1.73 1.06 2.86 2.86 3.22V20h2.36v-1.7c1.71-.34 2.84-1.47 2.84-2.98 0-1.85-1.28-2.65-3.59-3.18z"/>
+                            </svg>
+                        </div>
+                        <p class="text-cacao-100 font-serif-body text-sm mb-6 leading-relaxed">
+                            Trabajando directamente con comunidades cacaoteras del sureste mexicano, ha logrado posicionar los perfiles aromáticos de la región en los certámenes europeos más estrictos.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="bg-cacao-900/50 p-3 rounded border-l-2 border-gold-500">
+                                <p class="text-white font-serif-body font-semibold text-sm">2 OROS y Reconocimientos - AVPA París</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Destacando en la Agencia de Valorización de Productos Agrícolas en Francia.</p>
+                            </div>
+                            <div class="bg-cacao-900/50 p-3 rounded border-l-2 border-[#C0C0C0]">
+                                <p class="text-white font-serif-body font-semibold text-sm">PLATA & PREMIO ESPECIAL - ICA Américas</p>
+                                <p class="text-cacao-100/80 font-sans-ui text-xs mt-1">Chocolate Levêlez 58% Maracuyá</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a120c] py-10 border-t border-cacao-800 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <span class="font-serif-display tracking-widest text-gold-500 text-lg">XOCOLATL</span>
+            <p class="font-sans-ui text-cacao-100/50 text-xs mt-4 uppercase tracking-widest">
+                Legado de Mesoamérica. Orgullo de México.
+            </p>
+            <p class="font-sans-ui text-cacao-100/30 text-[10px] mt-2">
+                Presentación diseñada para divulgación de la cultura del cacao.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Intersection Observer to trigger fade-in animations on scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            // Re-apply initial states for JS-enabled animation
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(20px)";
+                el.style.transition = "opacity 0.8s ease-out, transform 0.8s ease-out";
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
