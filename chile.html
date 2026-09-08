@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulces Chilenos: Tradición, Historia y Sabor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        manjar: {
+                            900: '#4A2511', // Deep caramel
+                            800: '#733A18', // Dark manjar
+                            600: '#B05925', // Rich manjar
+                            500: '#D97736', // Bright caramel
+                            100: '#F2D8C9', // Very light caramel
+                            50: '#FDF8F5',  // Cream/meringue
+                        },
+                        chile: {
+                            red: '#D52B1E',
+                            blue: '#0039A6',
+                        }
+                    },
+                    fontFamily: {
+                        'serif': ['"Playfair Display"', 'serif'],
+                        'sans': ['"Source Sans Pro"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right, rgba(0, 57, 166, 0.85), rgba(213, 43, 30, 0.75)), url('https://images.unsplash.com/photo-1519962551779-514d15fc3218?q=80&w=2000&auto=format&fit=crop')",
+                        'paper-texture': "url('data:image/svg+xml,%3Csvg width=\\'100\\' height=\\'100\\' viewBox=\\'0 0 100 100\\' xmlns=\\'http://www.w3.org/2000/svg\\'%3E%3Cfilter id=\\'noise\\'%3E%3CfeTurbulence type=\\'fractalNoise\\' baseFrequency=\\'0.8\\' numOctaves=\\'4\\' stitchTiles=\\'stitch\\'/%3E%3C/filter%3E%3Crect width=\\'100\\' height=\\'100\\' filter=\\'url(%23noise)\\' opacity=\\'0.05\\'/%3E%3C/svg%3E')"
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #D52B1E; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0039A6; }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-chile-red selection:text-white relative">
+    <div class="fixed inset-0 pointer-events-none opacity-50 bg-paper-texture z-0"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 backdrop-blur-md bg-white/90 border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <span class="font-serif text-2xl font-bold text-chile-blue tracking-wide">Dulcería Chilena</span>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold tracking-widest uppercase text-slate-600">
+                <a href="#historia" class="hover:text-chile-red transition-colors">Historia</a>
+                <a href="#variedades" class="hover:text-chile-red transition-colors">Variedades</a>
+                <a href="#elaboracion" class="hover:text-chile-red transition-colors">Elaboración</a>
+                <a href="#distribucion" class="hover:text-chile-red transition-colors">Distribución</a>
+            </div>
+            <!-- Mobile Menu Button (visual only for simplicity) -->
+            <button class="md:hidden text-chile-blue">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-fixed text-center px-4 z-10 border-b-[10px] border-white">
+        <div class="max-w-3xl mx-auto fade-in">
+            <p class="font-sans text-white/80 uppercase tracking-[0.3em] mb-4 font-bold flex items-center justify-center gap-3">
+                <span class="w-8 h-0.5 bg-chile-blue"></span>
+                El dulce corazón del sur del mundo
+                <span class="w-8 h-0.5 bg-chile-red"></span>
+            </p>
+            <h1 class="font-serif text-5xl md:text-7xl text-white mb-6 leading-tight drop-shadow-md">
+                Tradición y Sabor <br> <span class="italic text-gray-200">en cada bocado</span>
+            </h1>
+            <p class="font-sans text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto font-light">
+                Descubre el legado azucarado de Chile: desde los hornos coloniales hasta las carreteras donde el manjar y la hojarasca cobran vida, envueltos en los colores de nuestra bandera.
+            </p>
+            <a href="#historia" class="inline-block px-8 py-4 bg-chile-red text-white font-bold uppercase tracking-wider rounded-full hover:bg-red-700 transition-all duration-300 shadow-lg shadow-red-900/40">
+                Descubrir la Tradición
+            </a>
+        </div>
+        <!-- Decorative bottom star (Chilean Star reference) -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white opacity-80 animate-bounce">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
+        </div>
+    </header>
+
+    <!-- Historia Section -->
+    <section id="historia" class="py-24 relative z-10 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="fade-in">
+                    <h2 class="font-serif text-4xl text-chile-blue mb-6">El Origen Conventual</h2>
+                    <div class="w-16 h-1 bg-chile-red mb-8"></div>
+                    <p class="text-lg leading-relaxed text-slate-700 mb-6">
+                        La historia de la dulcería chilena tiene sus raíces profundas en la <strong>época colonial</strong> (siglos XVI al XIX). Nació en la quietud de los conventos de monjas, donde las congregaciones religiosas femeninas adaptaron recetas de la repostería española y árabe a los ingredientes disponibles en el Nuevo Mundo.
+                    </p>
+                    <p class="text-lg leading-relaxed text-slate-700 mb-6">
+                        La introducción del azúcar, el trigo (para la masa de hojarasca) y la leche de vaca fueron fundamentales. Al hervir lentamente la leche con azúcar, nació el pilar de la repostería chilena: el <strong>manjar</strong>.
+                    </p>
+                    <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-chile-blue">
+                        <p class="italic text-slate-800 font-serif">"Las monjas clarisas y agustinas de Santiago guardaban con recelo las recetas de sus alfeñiques, empolvados y alfajores, los cuales vendían a través de tornos para mantener su convento."</p>
+                    </div>
+                </div>
+                <div class="relative fade-in delay-200">
+                    <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl relative border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1596489381665-689e472eb291?q=80&w=1000&auto=format&fit=crop" alt="Paisaje Valle Central Chile" class="object-cover w-full h-full" onerror="this.src='https://placehold.co/800x1000/0039A6/FFFFFF?text=Valle+Central'">
+                        <div class="absolute inset-0 bg-chile-blue/10 mix-blend-multiply"></div>
+                    </div>
+                    <!-- Decorative element -->
+                    <div class="absolute -bottom-6 -left-6 w-48 h-48 bg-red-100 rounded-full -z-10 blur-2xl opacity-70"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Variedades Principales (Cards) -->
+    <section id="variedades" class="py-24 bg-slate-50 relative z-10 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <span class="text-chile-red font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 text-chile-blue" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
+                    Los Clásicos Chilenos
+                    <svg class="w-4 h-4 text-chile-blue" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
+                </span>
+                <h2 class="font-serif text-4xl md:text-5xl text-chile-blue mt-2 mb-6">El Catálogo de la Tentación</h2>
+                <p class="max-w-2xl mx-auto text-slate-600 text-lg">
+                    Conoce los principales exponentes de la dulcería chilena, donde la masa fina y el manjar son los reyes indiscutidos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Sweet 1: Chilenitos -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 fade-in border-t-4 border-t-chile-red group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1590080875518-124b8ddb1617?q=80&w=600&auto=format&fit=crop" alt="Chilenitos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/D52B1E/FFFFFF?text=Chilenitos'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-chile-blue mb-2">Chilenitos</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            El dulce nacional por excelencia. Consiste en dos capas de masa de hojarasca muy delgada, horneada hasta quedar crujiente, unidas por una generosa capa de manjar y a veces coronadas con merengue.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sweet 2: Empolvados -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 fade-in delay-100 border-t-4 border-t-white border border-gray-200 group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Empolvados_y_dulces_horneados_01.jpg" alt="Empolvados" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/FFFFFF/0039A6?text=Empolvados'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-chile-blue mb-2">Empolvados</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Pequeños bizcochos extremadamente suaves y esponjosos. Se unen de a dos rellenándolos con manjar, y se espolvorean abundantemente con azúcar flor (azúcar impalpable).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sweet 3: Cuchuflíes -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 fade-in delay-200 border-t-4 border-t-chile-blue group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Cuchufli.jpg" alt="Cuchuflíes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/0039A6/FFFFFF?text=Cuchuflíes'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-chile-blue mb-2">Cuchuflíes</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Cilindros de masa muy fina (tipo barquillo hueco), que son rellenados completamente con manjar. Frecuentemente se venden recubiertos parcialmente de chocolate.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sweet 4: Alfajores de Maicena -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 fade-in border-t-4 border-t-chile-red group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/Alfajor_de_maicena_and_a_latte.jpg" alt="Alfajores de Maicena" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/D52B1E/FFFFFF?text=Alfajores'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-chile-blue mb-2">Alfajores de Maicena</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Un clásico en Sudamérica y en Chile. Su masa se hace con maicena, dándoles una textura que se deshace en la boca. Rellenos con manjar y rodeados de coco rallado.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sweet 5: Palmeritas -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 fade-in delay-100 border-t-4 border-t-white border border-gray-200 group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1549643276-fdf2fab574f5?q=80&w=600&auto=format&fit=crop" alt="Palmeritas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/FFFFFF/0039A6?text=Palmeritas'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-chile-blue mb-2">Pajaritos / Palmeritas</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Masas dulces horneadas, en forma de corazón (palmeritas) o panecillos dulces (pajaritos del sur). Suelen estar glaseados, perfectos para la hora del té.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Sweet 6: Sopaipillas Pasadas -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 fade-in delay-200 border-t-4 border-t-chile-blue group">
+                    <div class="h-48 bg-gray-200 relative overflow-hidden">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Sopaipillas_pasadas.jpg" alt="Sopaipillas Pasadas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x400/0039A6/FFFFFF?text=Sopaipillas'">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-serif text-2xl text-chile-blue mb-2">Sopaipillas Pasadas</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            El postre rey de los días de lluvia. Masas fritas de harina y zapallo que se hierven ("pasan") en una salsa caliente de chancaca con cáscara de naranja y especias.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Elaboración y Características -->
+    <section id="elaboracion" class="py-24 bg-white relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Text Content -->
+                <div class="lg:w-1/2 fade-in">
+                    <h2 class="font-serif text-4xl text-chile-blue mb-6">Elaboración y Función Social</h2>
+                    <p class="text-lg text-slate-700 mb-6 leading-relaxed">
+                        La elaboración de los dulces chilenos tradicionales mantiene un fuerte <strong>carácter artesanal</strong>. Aunque existe producción industrial, las recetas familiares conservan las técnicas ancestrales.
+                    </p>
+                    
+                    <h3 class="font-serif text-2xl text-slate-800 mt-8 mb-4">Ingredientes Clave</h3>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <span class="text-chile-red mr-3 mt-1">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            </span>
+                            <div>
+                                <strong class="text-chile-blue block">El Manjar:</strong>
+                                <span class="text-slate-600 text-sm">Leche condensada o entera hervida por horas. Es el alma de la repostería local.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-chile-red mr-3 mt-1">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            </span>
+                            <div>
+                                <strong class="text-chile-blue block">La Hojarasca:</strong>
+                                <span class="text-slate-600 text-sm">Masa neutra, delgada y crujiente a base de harina, yemas y un toque de aguardiente.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-chile-red mr-3 mt-1">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            </span>
+                            <div>
+                                <strong class="text-chile-blue block">El Merengue:</strong>
+                                <span class="text-slate-600 text-sm">Claras de huevo batidas con almíbar, aplicadas frescas como cobertura en dulces.</span>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <h3 class="font-serif text-2xl text-slate-800 mt-8 mb-4">Función: "La Hora de la Once"</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Los dulces chilenos acompañan <em>"la once"</em> (el equivalente chileno a la hora del té, servida entre las 5 y 7 PM). Se maridan perfectamente con té negro o café, y son imprescindibles durante las Fiestas Patrias (18 de septiembre).
+                    </p>
+                </div>
+                
+                <!-- Visuals -->
+                <div class="lg:w-1/2 flex items-center justify-center fade-in delay-200">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=400&auto=format&fit=crop" alt="Hora del té" class="rounded-xl shadow-lg w-full h-48 object-cover border-2 border-chile-blue" onerror="this.src='https://placehold.co/400x400/0039A6/FFFFFF?text=La+Once'">
+                        <img src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?q=80&w=400&auto=format&fit=crop" alt="Dulce con manjar" class="rounded-xl shadow-lg w-full h-48 object-cover mt-8 border-2 border-chile-red" onerror="this.src='https://placehold.co/400x400/D52B1E/FFFFFF?text=Manjar'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Distribución y La Ligua -->
+    <section id="distribucion" class="py-24 bg-chile-blue text-white relative z-10 border-t-8 border-chile-red">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <svg class="w-12 h-12 mx-auto text-white mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Capital de la Dulcería: La Ligua</h2>
+                <div class="w-24 h-1 bg-white mx-auto"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/2 fade-in">
+                    <div class="bg-blue-900 p-8 rounded-2xl shadow-xl border border-blue-800 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 text-white">
+                             <svg class="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path></svg>
+                        </div>
+                        <h3 class="font-serif text-2xl text-white mb-4 relative z-10">Las "Palomitas" en la Ruta</h3>
+                        <p class="text-blue-100 mb-4 relative z-10">
+                            La ciudad de <strong>La Ligua</strong> (Región de Valparaíso) es considerada la capital nacional del dulce tradicional. 
+                        </p>
+                        <p class="text-blue-100 relative z-10">
+                            A los vendedores tradicionales se les conoce como <em>"Palomitas blancas"</em>, mujeres y hombres vestidos impecablemente de blanco que se apostan en la carretera (Ruta 5 Norte) agitando pañuelos para atraer a los automovilistas. Llevan sus cestos de mimbre llenos de empolvados y chilenitos frescos.
+                        </p>
+                    </div>
+                </div>
+                <div class="md:w-1/2 fade-in delay-200 text-blue-100">
+                    <h3 class="font-serif text-2xl text-white mb-6">Comercialización Nacional</h3>
+                    <ul class="space-y-6">
+                        <li class="border-b border-blue-800 pb-4">
+                            <strong class="text-white text-lg uppercase tracking-wider block mb-1">Rutas y Peajes</strong>
+                            Venta ambulante histórica en peajes de carreteras donde las Palomitas Blancas son un ícono cultural.
+                        </li>
+                        <li class="border-b border-blue-800 pb-4">
+                            <strong class="text-white text-lg uppercase tracking-wider block mb-1">Panaderías de Barrio</strong>
+                            Las pastelerías locales de producción diaria mantienen vivas las recetas en cada rincón del país.
+                        </li>
+                        <li>
+                            <strong class="text-white text-lg uppercase tracking-wider block mb-1">Turismo Gastronómico</strong>
+                            Zonas como Curacaví y La Ligua basan gran parte de su identidad en la venta de estos dulces a los viajeros.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 py-8 text-center border-t border-slate-800 z-10 relative">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col items-center justify-center">
+            <div class="flex gap-2 mb-4">
+                <div class="w-4 h-4 bg-chile-blue rounded-full"></div>
+                <div class="w-4 h-4 bg-white rounded-full"></div>
+                <div class="w-4 h-4 bg-chile-red rounded-full"></div>
+            </div>
+            <span class="font-serif text-white text-xl font-bold tracking-widest">Dulcería Chilena</span>
+            <p class="font-sans text-gray-400 text-xs mt-3 uppercase tracking-widest">
+                Patrimonio Inmaterial y Gastronómico
+            </p>
+            <p class="font-sans text-gray-500 text-[11px] mt-2">
+                Diseñado para celebrar la cultura repostera del sur del mundo.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts para animaciones al hacer scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        entry.target.classList.add('opacity-100');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.fade-in');
+            animatedElements.forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
