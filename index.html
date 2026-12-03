@@ -134,11 +134,6 @@
           <span class="hidden sm:inline">Índice</span>
         </button>
 
-        <button id="btnNotes" type="button" title="Guía oral y preguntas sinodales (N)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-espresso hover:bg-stone-800 text-ivory text-xs font-medium transition shadow-sm">
-          <i data-lucide="mic" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span class="hidden sm:inline">Guía Oral</span>
-        </button>
-
         <button id="btnFullscreen" type="button" title="Pantalla completa (F)" class="p-1.5 rounded-lg border border-sand bg-white hover:bg-parchment text-espresso transition">
           <i data-lucide="maximize" class="w-4 h-4"></i>
         </button>
@@ -773,10 +768,6 @@
               <i data-lucide="message-square-quote" class="w-4 h-4 text-amber-400"></i>
               <span>Quedo a sus órdenes para la sesión de preguntas y réplica</span>
             </div>
-            <button id="btnOpenQAFromEnd" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amberdeep hover:bg-amber-700 text-white text-sm font-semibold transition shadow-md">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
-              <span>Abrir Banco de Réplica Sinodal</span>
-            </button>
           </div>
         </div>
 
@@ -806,50 +797,6 @@
       </button>
     </div>
   </footer>
-
-  <!-- ========================================================= -->
-  <!-- DRAWER LATERAL: GUÍA ORAL Y BANCO DE RÉPLICA SINODAL      -->
-  <!-- ========================================================= -->
-  <aside id="notesDrawer" class="fixed inset-y-0 right-0 w-full sm:w-[440px] bg-white shadow-2xl border-l border-sand z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="p-4 border-b border-sand bg-espresso text-ivory flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <i data-lucide="mic" class="w-4 h-4 text-amber-400"></i>
-        <h3 class="font-semibold text-sm">Guía de Defensa · Modo Orador</h3>
-      </div>
-      <button id="btnCloseNotes" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-stone-300">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
-    </div>
-
-    <div class="flex border-b border-sand bg-parchment/60 p-1.5 gap-1.5">
-      <button type="button" data-ntab="script" class="ntab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold bg-espresso text-ivory">
-        Guión de esta Lámina
-      </button>
-      <button type="button" data-ntab="qa" class="ntab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold text-cocoa hover:bg-sand/60">
-        Réplica Sinodal (8)
-      </button>
-    </div>
-
-    <div id="ntab-script" class="ntab-pane flex-1 overflow-y-auto custom-scroll p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <span id="noteSlideBadge" class="text-xs font-bold uppercase tracking-wider text-amberdeep">Lámina 01 · Portada</span>
-        <span id="noteTimeBadge" class="text-xs px-2 py-0.5 rounded-full bg-palm/15 text-palm font-semibold">~45 seg</span>
-      </div>
-      <div class="rounded-xl bg-ivory border border-sand p-4">
-        <p class="text-[11px] uppercase tracking-wider font-bold text-cocoa mb-2">Qué decir (tono firme y académico)</p>
-        <p id="noteScriptText" class="text-sm text-espresso leading-relaxed"></p>
-      </div>
-      <div class="rounded-xl bg-amber-50/80 border border-amber-200/80 p-4">
-        <p class="text-[11px] uppercase tracking-wider font-bold text-amberdeep mb-1.5">Clave de impacto ante sinodales</p>
-        <p id="noteTipText" class="text-sm lg:text-[15px] text-cocoa leading-relaxed"></p>
-      </div>
-    </div>
-
-    <div id="ntab-qa" class="ntab-pane hidden flex-1 overflow-y-auto custom-scroll p-4 space-y-2.5">
-      <p class="text-xs text-cocoa px-1">Preguntas difíciles que suelen hacer los sinodales y respuestas blindadas con tu protocolo:</p>
-      <div id="qaAccordion" class="space-y-2"></div>
-    </div>
-  </aside>
 
   <!-- ========================================================= -->
   <!-- MODAL: ÍNDICE GENERAL DE LÁMINAS (G)                      -->
@@ -1034,41 +981,6 @@
       ];
       // Nota: El protocolo lista 18 referencias en páginas 33-34; actualizamos el conteo real dinámicamente.
 
-      const QA_DATA = [
-        {
-          q: '1. ¿Por qué un panel de solo 10 evaluadores y no una muestra de 50 o 100 personas?',
-          a: 'Porque el alcance sensorial es exploratorio y descriptivo bajo modalidad de Investigación Acción Participativa (IAP) con panel piloto focalizado. En lugar de números aislados, n = 10 garantiza factibilidad operativa en UATyG y permite combinar la escala hedónica de 9 puntos con un diálogo grupal guiado de 15 minutos, obteniendo profundidad cualitativa sobre humedad, dulzor y disposición de consumo cotidiano.'
-        },
-        {
-          q: '2. Si hablas de diabetes y resistencia a la insulina, ¿por qué no miden glucosa en sangre?',
-          a: 'Porque somos investigadores en Gastronomía, no en Medicina Clínica. El protocolo establece explícitamente como diseño no experimental que no intervenimos clínicamente ni hacemos afirmaciones médicas sobre control glucémico; documentamos la viabilidad gastronómica, física, sensorial y el aporte nutrimental teórico (CH netos y fibra vía SMAE 5.ª ed. y NOM-051).'
-        },
-        {
-          q: '3. Tú mismo vives con resistencia a la insulina, ¿no compromete eso la objetividad?',
-          a: 'Al contrario: declararlo explícitamente es una buena práctica de rigor cualitativo. Mi experiencia orienta el diseño práctico del producto, pero jamás será fuente de resultados: los datos saldrán de la balanza (0.1 g), el vernier, las tablas SMAE, diez jueces externos con muestras codificadas a ciegas y una bitácora reflexiva que audita cada paso.'
-        },
-        {
-          q: '4. ¿Por qué 100% harina de coco y no una mezcla parcial con trigo o almendra?',
-          a: 'Mezclar con trigo mantendría gluten y elevaría los carbohidratos asimilables, contradiciendo el objetivo low-carb. Mezclar con almendra dependería del insumo foráneo caro ($16.67 USD/kg) que justamente buscamos sustituir. Probar 100% harina de coco nayarita permite aislar su verdadero techo tecnológico en repostería.'
-        },
-        {
-          q: '5. La harina de coco suele quedar seca y se desmorona; ¿cómo lo resolverán técnicamente?',
-          a: 'Raczyk et al. (2021) y Martínez Mancebo (2016) explican que su 56–60% de fibra absorbe varias veces su peso en agua. Por eso la etapa de Acción contempla pruebas preliminares en bitácora para fijar la hidratación exacta, apoyándonos en la coagulación proteica del huevo y el molde rectangular del panqué.'
-        },
-        {
-          q: '6. ¿Por qué limitarse solo al panqué y no incluir galletas o pan fermentado?',
-          a: 'Por tres razones metodológicas: relevancia cotidiana en la mesa mexicana, exigencia técnica real en horno (a diferencia de la galleta, el panqué exige domo y miga húmeda sin romperse), y prudencia investigativa para medir por triplicado y hasta por 72 horas sin dispersar recursos.'
-        },
-        {
-          q: '7. ¿Por qué cálculo nutrimental teórico (SMAE/NOM-051) y no análisis bromatológico de laboratorio?',
-          a: 'Por viabilidad económica y temporal de una tesis de licenciatura en el ciclo enero–julio 2027. El SMAE (5.ª ed.) y las declaraciones oficiales NOM-051 son herramientas estandarizadas en México que permiten calcular con precisión comparable energía, fibra y carbohidratos netos por 100 g y por rebanada de 50 g.'
-        },
-        {
-          q: '8. ¿Qué criterio define si la harina de coco nayarita resultó «viable»?',
-          a: 'Como se define en la Justificación, se considerará viable si logra simultáneamente un comportamiento físico adecuado (estructura íntegra, merma controlada y retención de humedad a 72 h), un aporte nutrimental teórico favorable (reducción sustancial de CH netos y alta fibra) y una aceptación sensorial satisfactoria en el panel piloto.'
-        }
-      ];
-
       let currentSlide = 0;
       const totalSlides = SLIDES_META.length;
       let mapInstance = null;
@@ -1084,7 +996,6 @@
       const slideDots = document.getElementById('slideDots');
       const btnPrev = document.getElementById('btnPrev');
       const btnNext = document.getElementById('btnNext');
-      const notesDrawer = document.getElementById('notesDrawer');
       const overviewModal = document.getElementById('overviewModal');
       const toastEl = document.getElementById('toast');
 
@@ -1137,15 +1048,6 @@
         });
       }
 
-      // Actualizar notas de orador
-      function updateNotes() {
-        const meta = SLIDES_META[currentSlide];
-        document.getElementById('noteSlideBadge').textContent = meta.title;
-        document.getElementById('noteTimeBadge').textContent = meta.time;
-        document.getElementById('noteScriptText').textContent = meta.script;
-        document.getElementById('noteTipText').textContent = meta.tip;
-      }
-
       // Navegación principal
       function goToSlide(index) {
         if (index < 0 || index >= totalSlides) return;
@@ -1159,7 +1061,6 @@
         btnPrev.disabled = currentSlide === 0;
         btnNext.disabled = currentSlide === totalSlides - 1;
         renderDots();
-        updateNotes();
 
         if (currentSlide === 4) {
           setTimeout(initOrRefreshMap, 80);
@@ -1429,50 +1330,6 @@
         });
       });
 
-      // Render acordeón Q&A Sinodales
-      function renderQA() {
-        const acc = document.getElementById('qaAccordion');
-        acc.innerHTML = QA_DATA.map((item, i) => `
-          <div class="rounded-xl border border-sand bg-ivory overflow-hidden">
-            <button type="button" data-qa="${i}" class="qa-toggle w-full text-left p-3.5 text-xs font-semibold text-espresso flex items-center justify-between gap-2 hover:bg-parchment/60 transition">
-              <span>${item.q}</span>
-              <span class="text-amberdeep font-bold shrink-0">+</span>
-            </button>
-            <div id="qa-body-${i}" class="hidden px-3.5 pb-3.5 pt-1 text-sm lg:text-[15px] text-cocoa leading-relaxed border-t border-sand/60 bg-white">
-              ${item.a}
-            </div>
-          </div>
-        `).join('');
-        acc.querySelectorAll('.qa-toggle').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const body = document.getElementById('qa-body-' + btn.dataset.qa);
-            body.classList.toggle('hidden');
-          });
-        });
-      }
-
-      // Drawer Notas y Tabs internos
-      function openNotes(tab) {
-        notesDrawer.classList.remove('translate-x-full');
-        if (tab) switchNotesTab(tab);
-      }
-      function closeNotes() {
-        notesDrawer.classList.add('translate-x-full');
-      }
-      function switchNotesTab(target) {
-        document.querySelectorAll('.ntab-btn').forEach(b => {
-          const active = b.dataset.ntab === target;
-          b.className = active
-            ? 'ntab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold bg-espresso text-ivory'
-            : 'ntab-btn flex-1 py-1.5 rounded-lg text-xs font-semibold text-cocoa hover:bg-sand/60';
-        });
-        document.querySelectorAll('.ntab-pane').forEach(p => p.classList.add('hidden'));
-        document.getElementById('ntab-' + target).classList.remove('hidden');
-      }
-      document.querySelectorAll('.ntab-btn').forEach(b => {
-        b.addEventListener('click', () => switchNotesTab(b.dataset.ntab));
-      });
-
       // Overview modal
       function openOverview() {
         renderOverview();
@@ -1528,12 +1385,6 @@
       // Listeners botones principales
       btnPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
       btnNext.addEventListener('click', () => goToSlide(currentSlide + 1));
-      document.getElementById('btnNotes').addEventListener('click', () => {
-        if (notesDrawer.classList.contains('translate-x-full')) openNotes('script');
-        else closeNotes();
-      });
-      document.getElementById('btnCloseNotes').addEventListener('click', closeNotes);
-      document.getElementById('btnOpenQAFromEnd').addEventListener('click', () => openNotes('qa'));
       document.getElementById('btnOverview').addEventListener('click', openOverview);
       document.getElementById('btnCloseOverview').addEventListener('click', closeOverview);
       overviewModal.addEventListener('click', (e) => {
@@ -1549,16 +1400,12 @@
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           goToSlide(currentSlide - 1);
-        } else if (e.key.toLowerCase() === 'n') {
-          if (notesDrawer.classList.contains('translate-x-full')) openNotes('script');
-          else closeNotes();
         } else if (e.key.toLowerCase() === 'g') {
           if (overviewModal.classList.contains('hidden')) openOverview();
           else closeOverview();
         } else if (e.key.toLowerCase() === 'f') {
           document.getElementById('btnFullscreen').click();
         } else if (e.key === 'Escape') {
-          closeNotes();
           closeOverview();
         }
       });
@@ -1566,7 +1413,6 @@
       // Inicialización
       renderGantt();
       renderBiblio('todos');
-      renderQA();
       goToSlide(0);
       if (typeof lucide !== 'undefined') lucide.createIcons();
     })();
